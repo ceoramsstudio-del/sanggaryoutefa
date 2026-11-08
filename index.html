@@ -197,7 +197,7 @@
     </div>
   </section>
 
-  <!-- ======================== 3. HALAMAN SPP (TANPA KOLOM TOTAL) ======================== -->
+  <!-- ======================== 3. HALAMAN SPP ======================== -->
   <section id="pageSpp" class="hidden max-w-7xl mx-auto px-4 py-6 w-full flex-grow text-slate-800">
     <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 mb-6 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-2">
@@ -218,27 +218,26 @@
     <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-[11px]">
-         <!-- KODE BARU YANG BENAR: -->
-<thead>
-  <tr class="bg-[#240e04] text-amber-200 uppercase font-bold tracking-wider text-center border-b border-amber-950">
-    <th class="p-3 w-10 text-center">No</th>
-    <th class="p-3 w-16 text-left">ID</th>
-    <th class="p-3 text-left min-w-[140px]">Nama Lengkap</th>
-    <th class="p-3 min-w-[80px]">Daftar</th>
-    <th class="p-2.5">Jan</th>
-    <th class="p-2.5">Feb</th>
-    <th class="p-2.5">Mar</th>
-    <th class="p-2.5">Apr</th>
-    <th class="p-2.5">Mei</th>
-    <th class="p-2.5">Jun</th>
-    <th class="p-2.5">Jul</th>
-    <th class="p-2.5">Ags</th>
-    <th class="p-2.5">Sep</th>
-    <th class="p-2.5">Okt</th>
-    <th class="p-2.5">Nov</th>
-    <th class="p-2.5">Des</th>
-  </tr>
-</thead>
+          <thead>
+            <tr class="bg-[#240e04] text-amber-200 uppercase font-bold tracking-wider text-center border-b border-amber-950">
+              <th class="p-3 w-10 text-center">No</th>
+              <th class="p-3 w-16 text-left">ID</th>
+              <th class="p-3 text-left min-w-[140px]">Nama Lengkap</th>
+              <th class="p-3 min-w-[80px]">Daftar</th>
+              <th class="p-2.5">Jan</th>
+              <th class="p-2.5">Feb</th>
+              <th class="p-2.5">Mar</th>
+              <th class="p-2.5">Apr</th>
+              <th class="p-2.5">Mei</th>
+              <th class="p-2.5">Jun</th>
+              <th class="p-2.5">Jul</th>
+              <th class="p-2.5">Ags</th>
+              <th class="p-2.5">Sep</th>
+              <th class="p-2.5">Okt</th>
+              <th class="p-2.5">Nov</th>
+              <th class="p-2.5">Des</th>
+            </tr>
+          </thead>
           <tbody id="sppTableBody" class="divide-y divide-slate-100 text-center">
             <tr><td colspan="16" class="p-8 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Memuat buku SPP...</td></tr>
           </tbody>
@@ -391,13 +390,14 @@
   <!-- TOAST NOTIFIKASI -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 p-3.5 rounded-xl text-xs font-semibold flex items-center gap-2 shadow-xl"></div>
 
-<!-- ======================== TEMPLATE UNDUHAN PRESENSI ======================== -->
-  <div id="reportContainer" style="position: fixed; left: -99999px; top: 0; z-index: -9999; pointer-events: none;">
+  <!-- ======================== TEMPLATE UNDUHAN PRESENSI ======================== -->
+  <!-- PERBAIKAN: Mengatur koordinat left:0 top:0 z-index:-999 agar dapat dibaca html2canvas secara utuh -->
+  <div id="reportContainer" style="position: fixed; left: 0; top: 0; z-index: -999; pointer-events: none;">
     <div id="reportCard" class="w-[850px] bg-white p-7 rounded-2xl border border-slate-200 font-sans shadow-lg text-slate-800">
       <div class="flex items-center justify-between border-b pb-4 mb-5">
         <div class="flex items-center gap-3.5">
           <div class="w-12 h-12 rounded-xl bg-amber-950 border border-amber-600/40 flex items-center justify-center p-1 overflow-hidden shadow-sm shrink-0">
-            <img id="reportLogo" src="logo.png" onerror="this.src='https://api.iconify.design/solar:users-group-rounded-bold-duotone.svg?color=%23f59e0b'" alt="Logo" class="w-full h-full object-contain" crossorigin="anonymous">
+            <img id="reportLogo" src="logo.png" onerror="this.src='https://api.iconify.design/solar:users-group-rounded-bold-duotone.svg?color=%23f59e0b'" alt="Logo" class="w-full h-full object-contain">
           </div>
           <div>
             <h2 class="text-xl font-bold text-amber-950 leading-tight">Sanggar Tari Youtefa</h2>
@@ -427,12 +427,13 @@
   </div>
 
   <!-- ======================== TEMPLATE UNDUHAN SPP TAHUNAN ======================== -->
-  <div id="sppReportContainer" style="position: fixed; left: -99999px; top: 0; z-index: -9999; pointer-events: none;">
+  <!-- PERBAIKAN: Mengatur koordinat left:0 top:0 z-index:-999 agar dapat dibaca html2canvas secara utuh -->
+  <div id="sppReportContainer" style="position: fixed; left: 0; top: 0; z-index: -999; pointer-events: none;">
     <div id="sppReportCard" class="w-[900px] bg-white p-7 rounded-2xl border border-slate-200 font-sans shadow-lg text-slate-800">
       <div class="flex items-center justify-between border-b pb-4 mb-5">
         <div class="flex items-center gap-3.5">
           <div class="w-12 h-12 rounded-xl bg-amber-950 border border-amber-600/40 flex items-center justify-center p-1 overflow-hidden shadow-sm shrink-0">
-            <img src="logo.png" onerror="this.src='https://api.iconify.design/solar:users-group-rounded-bold-duotone.svg?color=%23f59e0b'" alt="Logo" class="w-full h-full object-contain" crossorigin="anonymous">
+            <img src="logo.png" onerror="this.src='https://api.iconify.design/solar:users-group-rounded-bold-duotone.svg?color=%23f59e0b'" alt="Logo" class="w-full h-full object-contain">
           </div>
           <div>
             <h2 class="text-xl font-bold text-amber-950 leading-tight">Sanggar Tari Youtefa</h2>
@@ -471,6 +472,7 @@
       </div>
     </div>
   </div>
+
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycby2Si75Z3IYyM-J06KHpyCWAZuGlJqzgSDs2arOijOQwBOAGHVK-EadMRJ2vPd4ioPl/exec';
     const ADMIN_PIN = 'youtefa2026';
@@ -697,7 +699,7 @@
       document.body.appendChild(script);
     }
 
-    // ================= FUNGSI UNDUH GAMBAR PRESENSI =================
+    // ================= FUNGSI UNDUH GAMBAR PRESENSI (SUDAH DIPERBAIKI) =================
     function downloadMonthReportImage() {
       if (!currentData.members || currentData.members.length === 0) {
         showToast('Data presensi belum dimuat!', 'error');
@@ -748,11 +750,13 @@
       showToast('Sedang membuat gambar presensi...', 'success');
 
       const card = document.getElementById('reportCard');
+      // Perbaikan: Hapus allowTaint: true, tambahkan scrollX dan scrollY agar koordinat tepat
       html2canvas(card, {
         scale: 2,
         useCORS: true,
-        allowTaint: true,
-        backgroundColor: '#ffffff'
+        backgroundColor: '#ffffff',
+        scrollX: 0,
+        scrollY: 0
       }).then(canvas => {
         const link = document.createElement('a');
         link.download = `Rekap_Presensi_${currentData.monthName}_${currentData.year}.png`;
@@ -903,7 +907,7 @@
       document.body.appendChild(script);
     }
 
-    // ================= FUNGSI UNDUH GAMBAR SPP (DENGAN BLOK MERAH) =================
+    // ================= FUNGSI UNDUH GAMBAR SPP (SUDAH DIPERBAIKI) =================
     function downloadSppReportImage() {
       const year = document.getElementById('sppYearSelect').value;
       const cardTbody = document.getElementById('sppCardTbody');
@@ -962,7 +966,14 @@
       showToast('Membuat gambar rekap tahunan SPP...', 'success');
 
       const card = document.getElementById('sppReportCard');
-      html2canvas(card, { scale: 2, useCORS: true, allowTaint: true, backgroundColor: '#ffffff' })
+      // Perbaikan: Hapus allowTaint: true, tambahkan scrollX dan scrollY agar koordinat tepat
+      html2canvas(card, { 
+        scale: 2, 
+        useCORS: true, 
+        backgroundColor: '#ffffff',
+        scrollX: 0,
+        scrollY: 0
+      })
         .then(canvas => {
           const link = document.createElement('a');
           link.download = `Rekap_SPP_Sanggar_${year}.png`;
