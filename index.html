@@ -20,6 +20,15 @@
       border: 1px solid rgba(251, 191, 36, 0.35);
       box-shadow: 0 0 18px rgba(217, 119, 6, 0.25);
     }
+
+    @keyframes eqBar {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+    .eq-playing .eq-bar:nth-child(1) { animation: eqBar 0.55s ease-in-out infinite; }
+    .eq-playing .eq-bar:nth-child(2) { animation: eqBar 0.4s ease-in-out infinite 0.15s; }
+    .eq-playing .eq-bar:nth-child(3) { animation: eqBar 0.65s ease-in-out infinite 0.3s; }
+    .eq-playing .eq-bar:nth-child(4) { animation: eqBar 0.45s ease-in-out infinite 0.1s; }
   </style>
 </head>
 <body class="bg-[#140802] text-amber-50 font-sans min-h-screen flex flex-col">
@@ -37,11 +46,18 @@
         </div>
       </div>
 
-      <div id="navBackContainer" class="hidden">
-        <button onclick="navigateTo('home')" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-bold px-3.5 py-2 rounded-xl transition border border-amber-400/30 flex items-center gap-1.5 cursor-pointer">
-          <i class="fa-solid fa-house"></i>
-          <span>Beranda</span>
+      <div class="flex items-center gap-2">
+        <button onclick="navigateTo('music')" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-bold px-3.5 py-2 rounded-xl transition border border-amber-400/30 flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-music"></i>
+          <span>Musik Lomba</span>
         </button>
+
+        <div id="navBackContainer" class="hidden">
+          <button onclick="navigateTo('home')" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-bold px-3.5 py-2 rounded-xl transition border border-amber-400/30 flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-house"></i>
+            <span>Beranda</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -66,7 +82,7 @@
           Pusat Pelatihan Seni Budaya Jakarta Timur • Jl. H. Naman 173 Pondok Kelapa
         </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto pt-6">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto pt-6">
           
           <!-- Tombol Presensi -->
           <div onclick="navigateTo('attendance')" class="group bg-[#331505]/80 hover:bg-[#421b06] border-gold-glow p-6 rounded-3xl transition duration-300 shadow-2xl cursor-pointer text-left flex items-center justify-between">
@@ -76,6 +92,23 @@
               </span>
               <h3 class="text-lg font-black text-amber-200 group-hover:text-amber-300 transition">Presensi Sabtu</h3>
               <p class="text-xs text-amber-100/70 leading-normal">Catat & pantau daftar hadir latihan rutin anak-anak.</p>
+            </div>
+            <i class="fa-solid fa-chevron-right text-amber-400 group-hover:translate-x-1.5 transition text-lg"></i>
+          </div>
+
+          <!-- Tombol Musik Tari & Lomba (Baru) -->
+          <div onclick="navigateTo('music')" class="group bg-[#331505]/80 hover:bg-[#421b06] border-gold-glow p-6 rounded-3xl transition duration-300 shadow-2xl cursor-pointer text-left flex items-center justify-between">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="inline-block p-3 rounded-2xl bg-gradient-to-br from-purple-400 to-pink-600 text-white font-black shadow-md">
+                  <i class="fa-solid fa-compact-disc text-xl"></i>
+                </span>
+                <span class="text-[10px] bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 px-2 py-0.5 rounded-full font-bold">
+                  Offline Ready
+                </span>
+              </div>
+              <h3 class="text-lg font-black text-amber-200 group-hover:text-amber-300 transition">Musik Lomba</h3>
+              <p class="text-xs text-amber-100/70 leading-normal">Simpan audio offline 100% anti-buffer untuk pentas.</p>
             </div>
             <i class="fa-solid fa-chevron-right text-amber-400 group-hover:translate-x-1.5 transition text-lg"></i>
           </div>
@@ -244,6 +277,108 @@
         </table>
       </div>
     </div>
+  </section>
+
+  <!-- ======================== 4. HALAMAN STAGE MUSIC PLAYER (ANTI-BUFFER OFFLINE) ======================== -->
+  <section id="pageMusic" class="hidden max-w-4xl mx-auto px-4 py-6 w-full flex-grow">
+    
+    <!-- DECK PEMUTAR UTAMA (NOW PLAYING) -->
+    <div class="bg-[#240e04] border-gold-glow rounded-3xl p-5 sm:p-7 shadow-2xl mb-6 relative overflow-hidden">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-amber-900/50 pb-5 mb-5">
+        <div class="flex items-center gap-4">
+          <div id="eqVisualizer" class="w-14 h-14 rounded-2xl bg-amber-950 border border-amber-500/40 flex items-end justify-center gap-1 p-3 shrink-0">
+            <span class="eq-bar w-1.5 h-2 bg-amber-400 rounded-full"></span>
+            <span class="eq-bar w-1.5 h-4 bg-amber-300 rounded-full"></span>
+            <span class="eq-bar w-1.5 h-3 bg-amber-500 rounded-full"></span>
+            <span class="eq-bar w-1.5 h-2 bg-amber-400 rounded-full"></span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span id="stageStatusBadge" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-600">
+                Belum Ada Lagu Dipilih
+              </span>
+            </div>
+            <h2 id="activeTrackTitle" class="text-xl sm:text-2xl font-black text-amber-200 leading-tight">Pilih Lagu Tari di Bawah</h2>
+            <p id="activeTrackCategory" class="text-xs text-amber-300/70 mt-0.5">Siapkan & simpan audio sebelum naik panggung agar 100% bebas buffer</p>
+          </div>
+        </div>
+
+        <button onclick="loadMusicList(true)" class="px-3.5 py-2 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-400/30 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer shrink-0">
+          <i class="fa-solid fa-rotate"></i>
+          <span>Perbarui Daftar Lagu</span>
+        </button>
+      </div>
+
+      <!-- PROGRESS BAR DOWNLOAD / BUFFERING PERSENTASE REAL-TIME -->
+      <div id="bufferProgressBox" class="hidden mb-5 bg-[#140802] border border-amber-500/40 rounded-2xl p-4">
+        <div class="flex items-center justify-between text-xs font-bold mb-2">
+          <span class="text-amber-300 flex items-center gap-2">
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            <span id="bufferStatusLabel">Mengunduh & Menyimpan Audio ke Memori HP...</span>
+          </span>
+          <span id="bufferPercentText" class="text-amber-400 text-sm font-black">0%</span>
+        </div>
+        <div class="w-full h-3 bg-amber-950 rounded-full overflow-hidden border border-amber-900">
+          <div id="bufferProgressBar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-400 transition-all duration-150" style="width: 0%;"></div>
+        </div>
+        <p class="text-[11px] text-amber-200/60 mt-2">Tombol PLAY terkunci otomatis sampai proses penyimpanan mencapai 100% agar lagu tidak putus saat pentas.</p>
+      </div>
+
+      <!-- SEEK BAR WAKTU LAGU -->
+      <div class="space-y-1.5 mb-5">
+        <input type="range" id="audioSeekBar" value="0" min="0" max="100" step="0.1" oninput="seekAudio(this.value)" disabled class="w-full h-2 bg-amber-950 rounded-lg appearance-none cursor-pointer accent-amber-400 disabled:opacity-40">
+        <div class="flex justify-between text-xs font-mono font-bold text-amber-300/80">
+          <span id="audioCurrentTime">00:00</span>
+          <span id="audioDuration">00:00</span>
+        </div>
+      </div>
+
+      <!-- TOMBOL KONTROL PANGGUNG BESAR -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <!-- Tombol PLAY / PAUSE (Terkunci jika belum 100% Ready) -->
+        <button id="btnStagePlay" onclick="toggleStagePlay()" disabled class="col-span-2 py-4 px-5 rounded-2xl font-black text-base flex items-center justify-center gap-3 shadow-lg transition cursor-pointer bg-slate-800 text-slate-500 border border-slate-700 disabled:cursor-not-allowed">
+          <i id="iconStagePlay" class="fa-solid fa-lock text-xl"></i>
+          <span id="labelStagePlay">PLAY TERKUNCI (SIAPKAN DULU)</span>
+        </button>
+
+        <!-- Tombol Ulang dari Awal (00:00) -->
+        <button id="btnStageRestart" onclick="restartStageAudio()" disabled class="py-3.5 px-4 rounded-2xl bg-amber-950/90 hover:bg-amber-900 text-amber-200 border border-amber-500/30 font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+          <i class="fa-solid fa-backward-step text-base"></i>
+          <span>Ulang Awal</span>
+        </button>
+
+        <!-- Tombol Fade Out (Mengecil Perlahan 2 Detik) -->
+        <button id="btnStageFade" onclick="fadeOutStageAudio()" disabled class="py-3.5 px-4 rounded-2xl bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-500/30 font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+          <i class="fa-solid fa-volume-low text-base"></i>
+          <span>Fade Out (Stop)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- FILTER KATEGORI & DAFTAR LAGU -->
+    <div class="bg-[#240e04] border border-amber-900/60 rounded-3xl p-5 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-amber-900/40">
+        <div class="flex flex-wrap items-center gap-2" id="musicFilterTabs">
+          <button onclick="filterMusicCategory('Semua')" data-cat="Semua" class="music-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 cursor-pointer">Semua</button>
+          <button onclick="filterMusicCategory('Lomba')" data-cat="Lomba" class="music-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-950 text-amber-200 border border-amber-800 cursor-pointer">Lomba</button>
+          <button onclick="filterMusicCategory('Pentas')" data-cat="Pentas" class="music-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-950 text-amber-200 border border-amber-800 cursor-pointer">Pentas</button>
+          <button onclick="filterMusicCategory('Latihan')" data-cat="Latihan" class="music-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-950 text-amber-200 border border-amber-800 cursor-pointer">Latihan</button>
+        </div>
+
+        <span class="text-[11px] text-emerald-300/90 font-semibold">
+          <i class="fa-solid fa-shield-check mr-1"></i> Tersimpan permanen di memori HP
+        </span>
+      </div>
+
+      <div id="musicListContainer" class="space-y-3">
+        <div class="p-8 text-center text-amber-200/60 text-xs">
+          <i class="fa-solid fa-spinner fa-spin mr-2"></i> Mengambil daftar lagu dari Spreadsheet...
+        </div>
+      </div>
+    </div>
+
+    <!-- Audio Element Tersembunyi -->
+    <audio id="stageAudioPlayer" preload="auto"></audio>
   </section>
 
   <!-- ======================== LIGHTBOX ZOOM FOTO ======================== -->
@@ -488,6 +623,7 @@
       document.getElementById('pageHome').classList.add('hidden');
       document.getElementById('pageAttendance').classList.add('hidden');
       document.getElementById('pageSpp').classList.add('hidden');
+      document.getElementById('pageMusic').classList.add('hidden');
       document.getElementById('navBackContainer').classList.remove('hidden');
 
       if (page === 'home') {
@@ -500,6 +636,9 @@
       } else if (page === 'spp') {
         document.getElementById('pageSpp').classList.remove('hidden');
         loadSppData();
+      } else if (page === 'music') {
+        document.getElementById('pageMusic').classList.remove('hidden');
+        loadMusicList(false);
       }
     }
 
@@ -927,7 +1066,7 @@
       document.body.appendChild(script);
     }
 
-    // ================= FUNGSI UNDUH GAMBAR SPP (DENGAN BLOK MERAH) =================
+    // ================= FUNGSI UNDUH GAMBAR SPP =================
     function downloadSppReportImage() {
       const year = document.getElementById('sppYearSelect').value;
       const cardTbody = document.getElementById('sppCardTbody');
@@ -1014,6 +1153,378 @@
         });
     }
 
+    // ================= LOGIKA STAGE MUSIC PLAYER (OFFLINE CACHE 0-100%) =================
+    const AUDIO_CACHE_NAME = 'youtefa-stage-audio-v1';
+    let allMusicTracks = [];
+    let selectedCategory = 'Semua';
+    let currentTrack = null;
+    let currentBlobUrl = null;
+    let isTrackReady = false;
+    let isDownloadingTrack = false;
+    let fadeInterval = null;
+
+    const audioEl = document.getElementById('stageAudioPlayer');
+
+    function loadMusicList(forceRefresh = false) {
+      const container = document.getElementById('musicListContainer');
+      const savedList = localStorage.getItem('youtefa_music_list');
+
+      if (savedList && !forceRefresh) {
+        allMusicTracks = JSON.parse(savedList);
+        renderMusicTracks();
+      } else {
+        container.innerHTML = `<div class="p-8 text-center text-amber-200/60 text-xs"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Mengambil daftar lagu dari Spreadsheet...</div>`;
+      }
+
+      const old = document.getElementById('jsonp-music');
+      if (old) old.remove();
+
+      window.handleMusicResponse = function(res) {
+        if (res && res.status === 'success') {
+          allMusicTracks = res.tracks || [];
+          localStorage.setItem('youtefa_music_list', JSON.stringify(allMusicTracks));
+          renderMusicTracks();
+          if (forceRefresh) showToast('Daftar musik berhasil diperbarui!', 'success');
+        }
+      };
+
+      const script = document.createElement('script');
+      script.id = 'jsonp-music';
+      script.src = `${API_URL}?action=getMusic&callback=handleMusicResponse&_=${Date.now()}`;
+      script.onerror = function() {
+        if (!savedList) {
+          container.innerHTML = `<div class="p-6 text-center text-rose-300 text-xs">Gagal memuat daftar lagu. Periksa koneksi internet Anda.</div>`;
+        }
+      };
+      document.body.appendChild(script);
+    }
+
+    function filterMusicCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll('.music-cat-btn').forEach(btn => {
+        if (btn.getAttribute('data-cat') === cat) {
+          btn.className = 'music-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 cursor-pointer';
+        } else {
+          btn.className = 'music-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-950 text-amber-200 border border-amber-800 cursor-pointer';
+        }
+      });
+      renderMusicTracks();
+    }
+
+    async function checkTrackCached(fileUrl) {
+      if (!('caches' in window)) return false;
+      try {
+        const cache = await caches.open(AUDIO_CACHE_NAME);
+        const match = await cache.match(fileUrl);
+        return !!match;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function renderMusicTracks() {
+      const container = document.getElementById('musicListContainer');
+      const filtered = selectedCategory === 'Semua'
+        ? allMusicTracks
+        : allMusicTracks.filter(t => t.category.toLowerCase() === selectedCategory.toLowerCase());
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-amber-200/50 text-xs">Belum ada lagu untuk kategori "${selectedCategory}".</div>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      for (let i = 0; i < filtered.length; i++) {
+        const track = filtered[i];
+        const isCached = await checkTrackCached(track.file);
+        const isActive = currentTrack && currentTrack.file === track.file;
+
+        const card = document.createElement('div');
+        card.className = `p-4 rounded-2xl border transition flex flex-wrap items-center justify-between gap-3 ${
+          isActive
+            ? 'bg-amber-900/40 border-amber-400 shadow-lg'
+            : 'bg-[#1a0a02] border-amber-900/50 hover:border-amber-600/60'
+        }`;
+
+        const badgeStatus = isCached
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"><i class="fa-solid fa-circle-check"></i> SIAP PENTAS (OFFLINE)</span>`
+          : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-300/80 border border-amber-500/30"><i class="fa-solid fa-cloud-arrow-down"></i> Belum Disimpan</span>`;
+
+        const actionBtn = isCached
+          ? `<div class="flex items-center gap-2">
+               <button onclick="selectAndPrepareTrack('${encodeURIComponent(JSON.stringify(track))}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow cursor-pointer flex items-center gap-1.5">
+                 <i class="fa-solid fa-play"></i> <span>Pilih Lagu</span>
+               </button>
+               <button onclick="removeCachedTrack('${track.file}')" title="Hapus Cache Lagu" class="p-2 rounded-xl bg-rose-950/70 hover:bg-rose-900 text-rose-300 border border-rose-800/50 text-xs cursor-pointer">
+                 <i class="fa-solid fa-trash-can"></i>
+               </button>
+             </div>`
+          : `<button onclick="selectAndPrepareTrack('${encodeURIComponent(JSON.stringify(track))}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-slate-950 text-xs font-black shadow cursor-pointer flex items-center gap-1.5">
+               <i class="fa-solid fa-download"></i> <span>Siapkan (0-100%)</span>
+             </button>`;
+
+        card.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-mono text-amber-400/70">#${track.no}</span>
+              <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800">${track.category}</span>
+              ${badgeStatus}
+            </div>
+            <h4 class="text-sm sm:text-base font-bold text-amber-100">${track.title}</h4>
+          </div>
+          <div>${actionBtn}</div>
+        `;
+        container.appendChild(card);
+      }
+    }
+
+    async function selectAndPrepareTrack(encodedTrack) {
+      if (isDownloadingTrack) {
+        showToast('Tunggu proses penyimpanan lagu sebelumnya selesai 100%!', 'error');
+        return;
+      }
+
+      const track = JSON.parse(decodeURIComponent(encodedTrack));
+      currentTrack = track;
+      isTrackReady = false;
+
+      // Hentikan audio sebelumnya jika sedang berputar
+      clearInterval(fadeInterval);
+      audioEl.pause();
+      audioEl.currentTime = 0;
+      audioEl.volume = 1;
+      updatePlayButtonState(false);
+
+      document.getElementById('activeTrackTitle').textContent = track.title;
+      document.getElementById('activeTrackCategory').textContent = `Kategori: ${track.category} • File: ${track.file}`;
+
+      // Cek apakah file sudah 100% tersimpan di Cache Storage HP
+      if ('caches' in window) {
+        const cache = await caches.open(AUDIO_CACHE_NAME);
+        const cachedRes = await cache.match(track.file);
+        if (cachedRes) {
+          const blob = await cachedRes.blob();
+          loadBlobToPlayer(blob);
+          renderMusicTracks();
+          return;
+        }
+      }
+
+      // Jika belum ada di memori HP, mulai download streaming dengan persentase 0% - 100%
+      downloadAndCacheTrack(track);
+    }
+
+    async function downloadAndCacheTrack(track) {
+      isDownloadingTrack = true;
+      const progBox = document.getElementById('bufferProgressBox');
+      const progBar = document.getElementById('bufferProgressBar');
+      const progText = document.getElementById('bufferPercentText');
+      const badge = document.getElementById('stageStatusBadge');
+
+      progBox.classList.remove('hidden');
+      progBar.style.width = '0%';
+      progText.textContent = '0%';
+      badge.className = 'text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40';
+      badge.textContent = 'BUFFERING / MENYIMPAN...';
+
+      try {
+        const response = await fetch(track.file);
+        if (!response.ok) throw new Error(`File audio tidak ditemukan (${response.status})`);
+
+        const contentLength = response.headers.get('Content-Length');
+        const totalBytes = contentLength ? parseInt(contentLength, 10) : 0;
+        const reader = response.body.getReader();
+        let receivedBytes = 0;
+        const chunks = [];
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          receivedBytes += value.length;
+
+          if (totalBytes > 0) {
+            const pct = Math.min(99, Math.round((receivedBytes / totalBytes) * 100));
+            progBar.style.width = `${pct}%`;
+            progText.textContent = `${pct}%`;
+          } else {
+            const pseudoPct = Math.min(95, Math.round(receivedBytes / 50000));
+            progBar.style.width = `${pseudoPct}%`;
+            progText.textContent = `${pseudoPct}%`;
+          }
+        }
+
+        // Gabungkan seluruh byte menjadi 1 file utuh 100%
+        const fullBlob = new Blob(chunks, { type: 'audio/mpeg' });
+
+        // Simpan ke Cache Storage permanen HP agar tahan banting saat browser tertutup/buka kamera
+        if ('caches' in window) {
+          const cache = await caches.open(AUDIO_CACHE_NAME);
+          const cacheResponse = new Response(fullBlob, {
+            headers: {
+              'Content-Type': 'audio/mpeg',
+              'Content-Length': String(fullBlob.size)
+            }
+          });
+          await cache.put(track.file, cacheResponse);
+        }
+
+        progBar.style.width = '100%';
+        progText.textContent = '100%';
+        showToast('Audio 100% tersimpan offline di memori HP!', 'success');
+
+        setTimeout(() => {
+          progBox.classList.add('hidden');
+        }, 1200);
+
+        loadBlobToPlayer(fullBlob);
+        renderMusicTracks();
+
+      } catch (err) {
+        progBox.classList.add('hidden');
+        badge.className = 'text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40';
+        badge.textContent = 'GAGAL MEMUAT AUDIO';
+        showToast('Gagal menyimpan lagu: ' + err.message, 'error');
+      } finally {
+        isDownloadingTrack = false;
+      }
+    }
+
+    function loadBlobToPlayer(blob) {
+      if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+      currentBlobUrl = URL.createObjectURL(blob);
+      audioEl.src = currentBlobUrl;
+      audioEl.load();
+
+      isTrackReady = true;
+      const badge = document.getElementById('stageStatusBadge');
+      badge.className = 'text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+      badge.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> SIAP PENTAS (OFFLINE 100%)';
+
+      // Buka kunci seluruh tombol kontrol panggung
+      const btnPlay = document.getElementById('btnStagePlay');
+      btnPlay.disabled = false;
+      btnPlay.className = 'col-span-2 py-4 px-5 rounded-2xl font-black text-base flex items-center justify-center gap-3 shadow-lg transition cursor-pointer bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white border border-emerald-400';
+
+      document.getElementById('btnStageRestart').disabled = false;
+      document.getElementById('btnStageFade').disabled = false;
+      document.getElementById('audioSeekBar').disabled = false;
+
+      updatePlayButtonState(false);
+    }
+
+    function updatePlayButtonState(isPlaying) {
+      const icon = document.getElementById('iconStagePlay');
+      const label = document.getElementById('labelStagePlay');
+      const viz = document.getElementById('eqVisualizer');
+
+      if (!isTrackReady) {
+        icon.className = 'fa-solid fa-lock text-xl';
+        label.textContent = 'PLAY TERKUNCI (SIAPKAN DULU)';
+        viz.classList.remove('eq-playing');
+        return;
+      }
+
+      if (isPlaying) {
+        icon.className = 'fa-solid fa-pause text-xl';
+        label.textContent = 'PAUSE MUSIK';
+        viz.classList.add('eq-playing');
+      } else {
+        icon.className = 'fa-solid fa-play text-xl';
+        label.textContent = 'PLAY MUSIK PENTAS';
+        viz.classList.remove('eq-playing');
+      }
+    }
+
+    function toggleStagePlay() {
+      if (!isTrackReady) return;
+      clearInterval(fadeInterval);
+      audioEl.volume = 1;
+
+      if (audioEl.paused) {
+        audioEl.play();
+        updatePlayButtonState(true);
+      } else {
+        audioEl.pause();
+        updatePlayButtonState(false);
+      }
+    }
+
+    function restartStageAudio() {
+      if (!isTrackReady) return;
+      clearInterval(fadeInterval);
+      audioEl.volume = 1;
+      audioEl.currentTime = 0;
+      audioEl.play();
+      updatePlayButtonState(true);
+      showToast('Musik diulang dari 00:00', 'success');
+    }
+
+    function fadeOutStageAudio() {
+      if (!isTrackReady || audioEl.paused) return;
+      clearInterval(fadeInterval);
+      showToast('Fade out: Mengecilkan volume...', 'success');
+
+      fadeInterval = setInterval(() => {
+        if (audioEl.volume > 0.08) {
+          audioEl.volume = Math.max(0, audioEl.volume - 0.08);
+        } else {
+          clearInterval(fadeInterval);
+          audioEl.pause();
+          audioEl.currentTime = 0;
+          audioEl.volume = 1;
+          updatePlayButtonState(false);
+        }
+      }, 150);
+    }
+
+    function seekAudio(val) {
+      if (!isTrackReady || !audioEl.duration) return;
+      audioEl.currentTime = (val / 100) * audioEl.duration;
+    }
+
+    function formatTime(sec) {
+      if (!sec || isNaN(sec)) return '00:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    audioEl.addEventListener('timeupdate', () => {
+      document.getElementById('audioCurrentTime').textContent = formatTime(audioEl.currentTime);
+      if (audioEl.duration) {
+        document.getElementById('audioDuration').textContent = formatTime(audioEl.duration);
+        document.getElementById('audioSeekBar').value = (audioEl.currentTime / audioEl.duration) * 100;
+      }
+    });
+
+    audioEl.addEventListener('loadedmetadata', () => {
+      document.getElementById('audioDuration').textContent = formatTime(audioEl.duration);
+    });
+
+    audioEl.addEventListener('ended', () => {
+      updatePlayButtonState(false);
+      document.getElementById('audioSeekBar').value = 0;
+    });
+
+    async function removeCachedTrack(fileUrl) {
+      if (!('caches' in window)) return;
+      const cache = await caches.open(AUDIO_CACHE_NAME);
+      await cache.delete(fileUrl);
+      if (currentTrack && currentTrack.file === fileUrl) {
+        audioEl.pause();
+        currentTrack = null;
+        isTrackReady = false;
+        updatePlayButtonState(false);
+        document.getElementById('btnStagePlay').disabled = true;
+        document.getElementById('btnStagePlay').className = 'col-span-2 py-4 px-5 rounded-2xl font-black text-base flex items-center justify-center gap-3 shadow-lg transition cursor-pointer bg-slate-800 text-slate-500 border border-slate-700 disabled:cursor-not-allowed';
+        document.getElementById('activeTrackTitle').textContent = 'Pilih Lagu Tari di Bawah';
+        document.getElementById('stageStatusBadge').textContent = 'Cache Dihapus';
+      }
+      renderMusicTracks();
+      showToast('File offline lagu telah dihapus dari memori HP', 'success');
+    }
+
     function showToast(msg, type) {
       const toast = document.getElementById('toast');
       toast.className = `fixed bottom-5 right-5 z-50 p-3.5 rounded-xl text-xs font-semibold flex items-center gap-2 shadow-xl ${
@@ -1023,6 +1534,6 @@
       toast.classList.remove('hidden');
       setTimeout(() => toast.classList.add('hidden'), 3500);
     }
-</script>
+  </script>
 </body>
 </html>
