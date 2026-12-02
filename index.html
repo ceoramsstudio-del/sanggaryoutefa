@@ -36,7 +36,7 @@
   <!-- ======================== NAVBAR ======================== -->
   <header class="bg-[#240e04] border-b border-amber-900/60 text-amber-100 shadow-xl sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
-      <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('home')">
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="handleSecretAdminClick()">
         <div class="w-10 h-10 rounded-xl bg-amber-950/80 flex items-center justify-center p-1 border border-amber-500/40 shadow-inner overflow-hidden shrink-0">
           <img id="navLogo" src="logo.png" onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1U49vsk0SYmYMFtjC0cyX0AQnA6i52y0V'" alt="Logo" class="w-full h-full object-contain">
         </div>
@@ -82,7 +82,7 @@
           Pusat Pelatihan Seni Budaya Jakarta Timur • Jl. H. Naman 173 Pondok Kelapa
         </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto pt-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto pt-6">
           
           <!-- Tombol Presensi -->
           <div onclick="navigateTo('attendance')" class="group bg-[#331505]/80 hover:bg-[#421b06] border-gold-glow p-6 rounded-3xl transition duration-300 shadow-2xl cursor-pointer text-left flex items-center justify-between">
@@ -113,7 +113,7 @@
             <i class="fa-solid fa-chevron-right text-amber-400 group-hover:translate-x-1.5 transition text-lg"></i>
           </div>
 
-          <!-- Tombol Iuran SPP -->
+          <!-- Tombol Iuran SPP 
           <div onclick="openAdminAuthModal()" class="group bg-[#331505]/80 hover:bg-[#421b06] border-gold-glow p-6 rounded-3xl transition duration-300 shadow-2xl cursor-pointer text-left flex items-center justify-between">
             <div class="space-y-1.5">
               <div class="flex items-center gap-2">
@@ -128,7 +128,7 @@
               <p class="text-xs text-amber-100/70 leading-normal">Pembukuan SPP bulanan & uang pendaftaran 50rb.</p>
             </div>
             <i class="fa-solid fa-chevron-right text-amber-400 group-hover:translate-x-1.5 transition text-lg"></i>
-          </div>
+          </div> sampai sini -->
 
         </div>
       </div>
@@ -617,7 +617,28 @@
     let activeModalTarget = null;
     let currentSelectedStatus = 'Hadir';
     let activeSppTarget = null;
+let homeClickCount = 0;
+    let homeClickTimer = null;
 
+    function handleSecretAdminClick() {
+      homeClickCount++;
+      clearTimeout(homeClickTimer);
+
+      if (homeClickCount >= 5) {
+        homeClickCount = 0;
+        openAdminAuthModal();
+        return;
+      }
+
+      // Reset hitungan jika jeda antar klik lebih dari 1,5 detik, dan tetap kembali ke Beranda
+      homeClickTimer = setTimeout(() => {
+        homeClickCount = 0;
+      }, 1500);
+
+      if (currentPage !== 'home') {
+        navigateTo('home');
+      }
+    }
     function navigateTo(page) {
       currentPage = page;
       document.getElementById('pageHome').classList.add('hidden');
