@@ -1296,7 +1296,7 @@
       updatePlayButtonState(false);
 
       document.getElementById('activeTrackTitle').textContent = track.title;
-      document.getElementById('activeTrackCategory').textContent = `Kategori: ${track.category} • File: ${track.file}`;
+      document.getElementById('activeTrackCategory').textContent = `Kategori: ${track.category}`;
 
       // Cek apakah file sudah 100% tersimpan di Cache Storage HP
       if ('caches' in window) {
